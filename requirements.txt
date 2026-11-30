@@ -1,0 +1,8 @@
+# Recommended: Python 3.11 (64-bit) on Windows
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+wfdb==4.1.2
+tensorflow==2.16.1
+Flask==3.0.3
+Pillow==10.4.0

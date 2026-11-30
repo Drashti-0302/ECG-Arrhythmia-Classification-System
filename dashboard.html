@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - ECG Anomaly Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Chart.js and PapaParse -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <div class="page-title text-primary" style="font-size: 24px;">Processing ECG data...</div>
+    <p class="body-text">Detecting anomalies</p>
+  </div>
+
+  <!-- Global Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">ECG Anomaly Detection Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="results.html" class="nav-link" id="nav-results" style="display:none;">Results</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4 mb-4">
+    
+    <!-- Upload Section -->
+    <section id="upload-section" class="mb-4">
+      <div class="card elevated">
+        <h2 class="section-heading">Upload ECG CSV</h2>
+        <p class="body-text mb-3">
+          Choose a CSV file containing ECG values. Supported formats: one column of values or two columns like time,value.
+        </p>
+        
+        <div id="error-container" class="error-message hidden">
+          <!-- Error text will go here -->
+        </div>
+
+        <div class="upload-area mb-3" id="drop-area">
+          <input type="file" id="csv-file-input" accept=".csv" />
+          <p class="small-label" id="file-name-display">No file selected.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div>
+            <label class="small-label" for="sample-rate">CSV sampling frequency (Hz)</label>
+            <input id="sample-rate" type="number" min="100" max="2000" value="360" class="form-control" style="width:100%;padding:12px;border-radius:10px;background:#0f172a;color:#e2e8f0;border:1px solid var(--border-color)">
+          </div>
+          <div class="flex items-end">
+            <button id="btn-analyze" class="btn btn-primary" disabled style="width:100%">Analyze uploaded CSV</button>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center flex-wrap">
+          <button id="btn-reset" class="btn btn-danger">Reset Analysis</button>
+        </div>
+        
+        <p class="small-label mt-2">CSV files are sent to your local Flask server for inference. Use a numeric signal column and enter its sampling frequency. This is an educational model, not a diagnostic tool.</p>
+      </div>
+    </section>
+
+    <!-- Separate 2D CNN image-analysis module -->
+    <section class="card elevated mb-4" id="image-analysis-section">
+      <h2 class="section-heading">ECG Image Analysis · 2D CNN</h2>
+      <p class="body-text mb-3">Upload a clear PNG/JPG crop containing one heartbeat. The separate 2D CNN analyses the waveform image. This model is trained on beat images rendered from labelled MIT-BIH signals; it is not trained to interpret full multi-lead clinical reports.</p>
+      <div id="image-error" class="error-message hidden" role="alert"></div>
+      <div class="upload-area mb-3">
+        <input type="file" id="ecg-image-input" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+        <p class="small-label" id="image-file-name">No ECG image selected.</p>
+      </div>
+      <div class="flex gap-3 items-center flex-wrap mb-3">
+        <img id="ecg-image-preview" class="hidden" alt="Selected ECG heartbeat preview" style="max-width:100%;max-height:190px;border:1px solid var(--border-color);border-radius:12px;background:white;padding:6px;object-fit:contain">
+        <button id="btn-analyze-image" class="btn btn-primary" disabled>Analyze ECG Image</button>
+      </div>
+      <p class="small-label">Use one heartbeat crop with the waveform clearly visible. Full ECG sheets, multiple leads and photographs with severe perspective distortion are not supported by this prototype.</p>
+      <div id="image-result" class="card mt-3 hidden">
+        <h3 class="card-title">2D CNN Image Prediction</h3>
+        <div class="grid grid-cols-2 gap-3 mt-2">
+          <div><div class="small-label">Predicted class</div><div class="page-title" id="image-predicted-class">—</div></div>
+          <div><div class="small-label">Model confidence</div><div class="page-title text-blue" id="image-confidence">—</div></div>
+        </div>
+        <p class="body-text mt-2" id="image-description"></p>
+        <div class="mt-2" id="image-probabilities"></div>
+        <p class="small-label mt-3">Educational research output only. Not a medical diagnosis.</p>
+      </div>
+    </section>
+
+    <section class="card elevated mb-3">
+      <h2 class="section-heading">Real MIT-BIH Deep Learning Model</h2>
+      <p class="body-text">This dashboard contains two separately trained models: a 1D CNN for numerical ECG signals and a 2D CNN for single-heartbeat ECG image crops. Both use expert-labelled MIT-BIH beat data. Follow README.md to train both models locally before starting the dashboard.</p>
+      <div class="flex gap-2 items-center flex-wrap mt-2">
+        <span class="small-label" id="training-status" aria-live="polite">Checking trained model…</span>
+        <button class="btn btn-secondary" id="btn-refresh-model">Refresh model status</button>
+      </div>
+      <p class="small-label mt-2" id="training-metrics">Model evaluation metrics will appear here after training.</p>
+      <p class="small-label mt-1" id="image-model-status">2D image CNN status will appear here.</p>
+      <div class="grid grid-cols-3 gap-2 mt-3">
+        <div class="card"><div class="small-label">Classes</div><div class="card-title">N / S / V / F / Q</div></div>
+        <div class="card"><div class="small-label">Input beat</div><div class="card-title">216 samples</div></div>
+        <div class="card"><div class="small-label">Framework</div><div class="card-title">TensorFlow</div></div>
+      </div>
+      <div class="mt-3">
+        <h3 class="card-title">Training and validation history</h3>
+        <div class="chart-container mt-2" style="height:220px"><canvas id="training-chart"></canvas></div>
+      </div>
+      <div class="mt-3">
+        <h3 class="card-title">Held-out test confusion matrix</h3>
+        <div id="confusion-matrix" class="small-label mt-2">Train the model to view evaluation results.</div>
+      </div>
+      <div class="mt-3">
+        <h3 class="card-title">Held-out MIT-BIH test records</h3>
+        <p class="small-label mb-2">Choose a test recording that was kept separate from model training.</p>
+        <div class="flex gap-2 flex-wrap">
+          <select id="mit-record-select" class="form-control" style="min-width:160px;padding:12px;border-radius:10px;background:#0f172a;color:#e2e8f0;border:1px solid var(--border-color)">
+            <option value="">Train model to load test records</option>
+          </select>
+          <button id="btn-load-record" class="btn btn-primary" disabled>Load real MIT-BIH record</button>
+        </div>
+      </div>
+    </section>
+    <!-- Results Container (Hidden initially) -->
+    <div id="results-container" class="hidden">
+      
+      <style>
+        .dashboard-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr;
+          gap: 24px;
+          margin-bottom: 24px;
+        }
+        @media (max-width: 768px) {
+          .dashboard-grid { grid-template-columns: 1fr; }
+        }
+      </style>
+
+      <div class="dashboard-grid">
+        
+        <!-- Main Graph Section -->
+        <section class="card">
+          <h2 class="card-title">ECG Signal Visualization</h2>
+          <div class="chart-container mt-2">
+            <canvas id="ecg-chart"></canvas>
+          </div>
+          <div class="flex justify-center gap-4 mt-2">
+            <div class="flex items-center"><span class="status-indicator normal"></span> <span class="small-label">Normal ECG</span></div>
+            <div class="flex items-center"><span class="status-indicator abnormal"></span> <span class="small-label">Anomaly</span></div>
+          </div>
+        </section>
+
+        <!-- Status / Metrics Panel -->
+        <section class="flex flex-col gap-2">
+          
+          <div class="card elevated" style="text-align: center; padding: 32px 24px;">
+            <h3 class="small-label mb-1">Detection Status</h3>
+            <div class="flex items-center justify-center gap-2 mt-2">
+              <span id="metric-status-dot" class="status-indicator normal" style="width: 16px; height: 16px;"></span>
+              <span id="metric-status-text" class="page-title" style="margin:0; font-size: 28px;">Normal</span>
+            </div>
+          </div>
+
+          <div class="card elevated">
+            <h3 class="small-label mb-1">Normal beat predictions</h3>
+            <div class="page-title text-blue" id="metric-health-score">—</div>
+            <div class="small-label" id="metric-health-label">Model classification fraction</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="card elevated" style="padding: 16px;">
+              <h3 class="small-label mb-1">Total Points</h3>
+              <div class="card-title" id="metric-total-points">0</div>
+            </div>
+            <div class="card elevated" style="padding: 16px;">
+              <h3 class="small-label mb-1">Abnormal beats</h3>
+              <div class="card-title text-red" id="metric-anomalies">0</div>
+            </div>
+          </div>
+
+          <div class="card elevated">
+            <h3 class="small-label mb-1">Mean prediction confidence</h3>
+            <div class="page-title text-blue" id="metric-confidence">—</div>
+            <p class="small-label">Mean probability of predicted classes</p>
+          </div>
+          <div class="card elevated">
+            <h3 class="small-label mb-1">Detection Method</h3>
+            <p class="body-text" style="font-size: 13px;">1D CNN · TensorFlow · MIT-BIH</p>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- Summary Section -->
+      <section class="card elevated mt-3">
+        <h2 class="card-title">Analysis Summary</h2>
+        <p class="body-text mt-1 mb-3" id="summary-text">
+          The uploaded ECG signal has been processed.
+        </p>
+        
+        <div class="grid grid-cols-3 gap-3 mb-3" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 16px 0;">
+          <div>
+            <div class="small-label">Average Value</div>
+            <div class="card-title" id="summary-avg">0.0</div>
+          </div>
+          <div>
+            <div class="small-label">Peak Value</div>
+            <div class="card-title" id="summary-peak">0.0</div>
+          </div>
+          <div>
+            <div class="small-label">Abnormal Beat Ratio</div>
+            <div class="card-title" id="summary-ratio">0.0%</div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-go-results" class="btn btn-accent">Go to Results</button>
+          <button id="btn-summary-reset" class="btn btn-secondary">Reset Analysis</button>
+          <button id="btn-export" class="btn btn-secondary">Download Report CSV</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="dl.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - ECG Anomaly Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Global Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">ECG Anomaly Detection Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="results.html" class="nav-link" id="nav-results" style="display:none;">Results</a>
+        <a href="about.html" class="nav-link active">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4 mb-4" style="max-width: 800px;">
+    
+    <h1 class="page-title text-center mb-4">About This Project</h1>
+
+    <div class="flex flex-col gap-3">
+      
+      <section class="card">
+        <h2 class="section-heading text-blue">1. What this project does</h2>
+        <ul class="body-text" style="padding-left: 20px; line-height: 1.8;">
+          <li><strong>Upload ECG CSV:</strong> Uses the 1D CNN to classify beats from numerical signal values.</li>
+          <li><strong>Upload ECG image:</strong> A separate 2D CNN classifies a clear image crop containing one heartbeat (PNG/JPG).</li>
+          <li><strong>Visualize the ECG waveform:</strong> Renders a clean, interactive line chart of the signal.</li>
+          <li><strong>Classify heartbeats:</strong> The 1D signal model and separate 2D image model predict one of five annotation groups: N, S, V, F or Q.</li>
+          <li><strong>Compare held-out recordings:</strong> The dashboard can load test records that were kept out of model training and compare predictions with reference beat annotations.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="section-heading text-green">2. How it works</h2>
+        <p class="body-text mb-2">The dashboard uses a local Python Flask backend for model inference; training and preprocessing run offline in Python. The model is trained offline in Python using the real, expert-annotated MIT-BIH Arrhythmia Database:</p>
+        <ol class="body-text" style="padding-left: 20px; line-height: 1.8;">
+          <li><strong>Prepare:</strong> Python WFDB reads the MIT-BIH signals and expert beat annotations. The preprocessing script filters the signal, extracts 216-sample beats and groups annotation symbols into N, S, V, F and Q.</li>
+          <li><strong>Train and evaluate:</strong> A 1D CNN is trained on numerical beats, and a separate 2D CNN is trained on ECG beat images rendered from the same expert-labelled MIT-BIH signals. Both use grouped train, validation and test partitions.</li>
+          <li><strong>Predict:</strong> Flask loads the saved models. Numerical ECG data is processed by the 1D CNN; a single-beat ECG image crop is processed by the 2D CNN.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2 class="section-heading">3. Why this is useful</h2>
+        <p class="body-text">
+          Traditional ECG review can be tedious if large datasets need manual inspection. This tool acts as a rapid visualization and initial screening utility. It helps students, researchers, and engineers quickly perform a visual inspection of signal fidelity and immediately see potential structural anomalies without writing a single line of data-parsing code.
+        </p>
+      </section>
+
+      <section class="card" style="border: 1px solid var(--accent-red);">
+        <h2 class="section-heading text-red">4. Limitations</h2>
+        <ul class="body-text" style="padding-left: 20px; line-height: 1.8;">
+          <li><strong>This is a demo-level tool:</strong> Built as an educational Deep Learning research prototype.</li>
+          <li><strong>Dataset scope:</strong> MIT-BIH is a historical research dataset and is not representative of every population, device or clinical setting. Test metrics apply only to the selected subject-wise held-out split.</li>
+          <li><strong>Threshold sensitivity:</strong> The adjustable probability threshold changes how many windows are flagged; results depend on the input signal and model training examples.</li>
+          <li><strong>Image-model limitation:</strong> Training images are rendered beat plots, not scanned full clinical ECG reports. Full-page image segmentation and external image validation are not implemented.</li>
+          <li><strong>Not a Medical Diagnosis System:</strong> This dashboard is an educational Deep Learning prototype only. It is not clinically validated and must not be used to diagnose medical conditions or make health-related decisions.</li>
+          <li><strong>Browser Limits:</strong> Extremely large datasets might cause the browser graph to slow down since everything is client-side.</li>
+        </ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

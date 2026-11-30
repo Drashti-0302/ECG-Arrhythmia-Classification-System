@@ -1,0 +1,17 @@
+MIT-BIH Arrhythmia Database v1.0.0
+Authors: George B. Moody and Roger G. Mark
+PhysioNet DOI: 10.13026/C2F305
+Original paper: Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database.
+IEEE Engineering in Medicine and Biology Magazine. 2001;20(3):45-50.
+License: Open Data Commons Attribution License v1.0.
+Official URL: https://physionet.org/content/mitdb/1.0.0/
+
+This student project groups annotated beats into five AAMI-style classes:
+N = N, L, R, e, j
+S = A, a, J, S
+V = V, E
+F = F
+Q = /, f, Q
+
+The grouping is a modeling convention for this project. The database is a research dataset,
+not a medical diagnostic reference for individual users.

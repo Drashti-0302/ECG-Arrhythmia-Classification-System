@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - ECG Anomaly Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Global Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">ECG Anomaly Detection Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="results.html" class="nav-link active" id="nav-results">Results</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4 mb-4" style="max-width: 800px;">
+    
+    <div class="card elevated text-center mb-4" style="padding: 48px 24px;">
+      <div id="result-icon" style="font-size: 64px; margin-bottom: 16px;">
+        <!-- Icon injected by JS -->
+        🩺
+      </div>
+      <h1 class="page-title" id="final-verdict">Waiting for Analysis...</h1>
+      <p class="section-heading mt-2" id="final-explanation" style="color: var(--text-secondary); font-size: 18px;">
+        Please go to the dashboard to upload and analyze an ECG file.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mb-4">
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Total Readings</h3>
+        <div class="page-title" id="res-total" style="font-size: 28px;">-</div>
+      </div>
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Abnormal Beats</h3>
+        <div class="page-title text-red" id="res-anomalies" style="font-size: 28px;">-</div>
+      </div>
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Normal Beat Predictions</h3>
+        <div class="page-title text-blue" id="res-score" style="font-size: 28px;">-</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="card text-center"><h3 class="small-label mb-1">Data Source</h3><div class="page-title" id="res-threshold" style="font-size:26px;">-</div></div>
+      <div class="card text-center"><h3 class="small-label mb-1">Mean Prediction Confidence</h3><div class="page-title text-blue" id="res-confidence" style="font-size:26px;">-</div></div>
+    </div>
+
+    <div class="card mb-4" style="border-left: 4px solid var(--accent-blue);">
+      <p class="body-text">
+        <strong>Note:</strong> Model trained on the MIT-BIH Arrhythmia Database with expert beat annotations. This educational research prototype is not a medical device and must not be used for diagnosis.
+      </p>
+    </div>
+
+    <div class="flex justify-center gap-3">
+      <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+      <a href="dashboard.html" class="btn btn-primary">Upload Another File</a>
+    </div>
+
+  </main>
+
+<script>
+const r=JSON.parse(sessionStorage.getItem('ecgDLResults')||'null');
+if(r){
+  document.getElementById('final-verdict').textContent =
+    r.anomalies ? 'CNN classified non-normal beat patterns' : 'All displayed beats classified as normal';
+  document.getElementById('final-explanation').textContent =
+    `${r.beats} beats classified from ${r.source}. This is a model prediction summary, not a clinical interpretation.`;
+  document.getElementById('res-total').textContent = Number(r.points).toLocaleString();
+  document.getElementById('res-anomalies').textContent = `${r.anomalies} / ${r.beats}`;
+  document.getElementById('res-score').textContent = `${r.normalPercent.toFixed(1)}%`;
+  document.getElementById('res-threshold').textContent = r.record ? `Record ${r.record}` : 'Uploaded CSV';
+  document.getElementById('res-confidence').textContent = `${(r.meanConfidence*100).toFixed(1)}%`;
+}
+</script>html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results - ECG Anomaly Detection</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Global Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">ECG Anomaly Detection Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="results.html" class="nav-link active" id="nav-results">Results</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-4 mb-4" style="max-width: 800px;">
+    
+    <div class="card elevated text-center mb-4" style="padding: 48px 24px;">
+      <div id="result-icon" style="font-size: 64px; margin-bottom: 16px;">
+        <!-- Icon injected by JS -->
+        🩺
+      </div>
+      <h1 class="page-title" id="final-verdict">Waiting for Analysis...</h1>
+      <p class="section-heading mt-2" id="final-explanation" style="color: var(--text-secondary); font-size: 18px;">
+        Please go to the dashboard to upload and analyze an ECG file.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mb-4">
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Total Readings</h3>
+        <div class="page-title" id="res-total" style="font-size: 28px;">-</div>
+      </div>
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Abnormal Beats</h3>
+        <div class="page-title text-red" id="res-anomalies" style="font-size: 28px;">-</div>
+      </div>
+      <div class="card text-center">
+        <h3 class="small-label mb-1">Normal Beat Predictions</h3>
+        <div class="page-title text-blue" id="res-score" style="font-size: 28px;">-</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-4">
+      <div class="card text-center"><h3 class="small-label mb-1">Data Source</h3><div class="page-title" id="res-threshold" style="font-size:26px;">-</div></div>
+      <div class="card text-center"><h3 class="small-label mb-1">Mean Prediction Confidence</h3><div class="page-title text-blue" id="res-confidence" style="font-size:26px;">-</div></div>
+    </div>
+
+    <div class="card mb-4" style="border-left: 4px solid var(--accent-blue);">
+      <p class="body-text">
+        <strong>Note:</strong> Model trained on the MIT-BIH Arrhythmia Database with expert beat annotations. This educational research prototype is not a medical device and must not be used for diagnosis.
+      </p>
+    </div>
+
+    <div class="flex justify-center gap-3">
+      <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+      <a href="dashboard.html" class="btn btn-primary">Upload Another File</a>
+    </div>
+
+  </main>
+
+  <script>
+const r=JSON.parse(sessionStorage.getItem('ecgDLResults')||'null');
+if(r){
+ document.getElementById('final-verdict').textContent=r.anomalies?'CNN flagged unusual patterns':'No windows flagged by CNN';
+ document.getElementById('final-explanation').textContent=`${r.anomalies} of ${r.windows} overlapping windows flagged at threshold 0.5. Synthetic-trained model, not clinical evidence.`;
+ document.getElementById('res-total').textContent=r.points;
+ document.getElementById('res-anomalies').textContent=r.anomalies+' / '+r.windows;
+ document.getElementById('res-score').textContent=r.normalPercent.toFixed(1)+'%';
+ document.getElementById('res-threshold').textContent=Number(r.threshold).toFixed(2);
+ document.getElementById('res-confidence').textContent=r.anomalies?(r.meanFlaggedConfidence*100).toFixed(1)+'%':'N/A';
+ document.getElementById('final-explanation').textContent=`${r.anomalies} of ${r.windows} overlapping windows flagged at threshold ${Number(r.threshold).toFixed(2)}. Synthetic-trained model; not clinical evidence.`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+{
+  "records_processed": [
+    {
+      "record": "100",
+      "channel": "MLII",
+      "beats": 2272
+    },
+    {
+      "record": "101",
+      "channel": "MLII",
+      "beats": 1865
+    },
+    {
+      "record": "102",
+      "channel": "V5",
+      "beats": 2187
+    },
+    {
+      "record": "103",
+      "channel": "MLII",
+      "beats": 2083
+    },
+    {
+      "record": "104",
+      "channel": "V5",
+      "beats": 2228
+    },
+    {
+      "record": "105",
+      "channel": "MLII",
+      "beats": 2572
+    },
+    {
+      "record": "106",
+      "channel": "MLII",
+      "beats": 2027
+    },
+    {
+      "record": "107",
+      "channel": "MLII",
+      "beats": 2137
+    },
+    {
+      "record": "108",
+      "channel": "MLII",
+      "beats": 1763
+    },
+    {
+      "record": "109",
+      "channel": "MLII",
+      "beats": 2531
+    },
+    {
+      "record": "111",
+      "channel": "MLII",
+      "beats": 2124
+    },
+    {
+      "record": "112",
+      "channel": "MLII",
+      "beats": 2538
+    },
+    {
+      "record": "113",
+      "channel": "MLII",
+      "beats": 1794
+    },
+    {
+      "record": "114",
+      "channel": "MLII",
+      "beats": 1879
+    },
+    {
+      "record": "115",
+      "channel": "MLII",
+      "beats": 1952
+    },
+    {
+      "record": "116",
+      "channel": "MLII",
+      "beats": 2411
+    },
+    {
+      "record": "117",
+      "channel": "MLII",
+      "beats": 1534
+    },
+    {
+      "record": "118",
+      "channel": "MLII",
+      "beats": 2277
+    },
+    {
+      "record": "119",
+      "channel": "MLII",
+      "beats": 1987
+    },
+    {
+      "record": "121",
+      "channel": "MLII",
+      "beats": 1862
+    },
+    {
+      "record": "122",
+      "channel": "MLII",
+      "beats": 2475
+    },
+    {
+      "record": "123",
+      "channel": "MLII",
+      "beats": 1517
+    },
+    {
+      "record": "124",
+      "channel": "MLII",
+      "beats": 1618
+    },
+    {
+      "record": "200",
+      "channel": "MLII",
+      "beats": 2600
+    },
+    {
+      "record": "201",
+      "channel": "MLII",
+      "beats": 1963
+    },
+    {
+      "record": "202",
+      "channel": "MLII",
+      "beats": 2135
+    },
+    {
+      "record": "203",
+      "channel": "MLII",
+      "beats": 2980
+    },
+    {
+      "record": "205",
+      "channel": "MLII",
+      "beats": 2655
+    },
+    {
+      "record": "207",
+      "channel": "MLII",
+      "beats": 1859
+    },
+    {
+      "record": "208",
+      "channel": "MLII",
+      "beats": 2953
+    },
+    {
+      "record": "209",
+      "channel": "MLII",
+      "beats": 3004
+    },
+    {
+      "record": "210",
+      "channel": "MLII",
+      "beats": 2648
+    },
+    {
+      "record": "212",
+      "channel": "MLII",
+      "beats": 2747
+    },
+    {
+      "record": "213",
+      "channel": "MLII",
+      "beats": 3250
+    },
+    {
+      "record": "214",
+      "channel": "MLII",
+      "beats": 2260
+    },
+    {
+      "record": "215",
+      "channel": "MLII",
+      "beats": 3362
+    },
+    {
+      "record": "217",
+      "channel": "MLII",
+      "beats": 2208
+    },
+    {
+      "record": "219",
+      "channel": "MLII",
+      "beats": 2154
+    },
+    {
+      "record": "220",
+      "channel": "MLII",
+      "beats": 2046
+    },
+    {
+      "record": "221",
+      "channel": "MLII",
+      "beats": 2427
+    },
+    {
+      "record": "222",
+      "channel": "MLII",
+      "beats": 2482
+    },
+    {
+      "record": "223",
+      "channel": "MLII",
+      "beats": 2605
+    },
+    {
+      "record": "228",
+      "channel": "MLII",
+      "beats": 2053
+    },
+    {
+      "record": "230",
+      "channel": "MLII",
+      "beats": 2256
+    },
+    {
+      "record": "231",
+      "channel": "MLII",
+      "beats": 1570
+    },
+    {
+      "record": "232",
+      "channel": "MLII",
+      "beats": 1780
+    },
+    {
+      "record": "233",
+      "channel": "MLII",
+      "beats": 3077
+    },
+    {
+      "record": "234",
+      "channel": "MLII",
+      "beats": 2753
+    }
+  ],
+  "records_skipped": [],
+  "ignored_symbols": {
+    "+": 1291,
+    "~": 616,
+    "|": 132,
+    "x": 193,
+    "[": 6,
+    "!": 472,
+    "]": 6,
+    "\"": 437
+  },
+  "class_counts": {
+    "N": 90600,
+    "S": 2781,
+    "V": 7235,
+    "F": 802,
+    "Q": 8042
+  },
+  "total_beats": 109460,
+  "window_samples": 216,
+  "sampling_frequency_hz": 360,
+  "class_names": [
+    "N - Normal",
+    "S - Supraventricular ectopic",
+    "V - Ventricular ectopic",
+    "F - Fusion",
+    "Q - Unknown / paced"
+  ]
+}

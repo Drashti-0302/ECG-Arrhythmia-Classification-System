@@ -1,0 +1,104 @@
+{
+  "model": "2D CNN image classifier",
+  "training_image_source": "ECG beat plots rendered from MIT-BIH digital signals",
+  "input_shape": [
+    96,
+    216,
+    1
+  ],
+  "classes": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "total_beats": 109460,
+  "train_beats": 76884,
+  "validation_beats": 12020,
+  "test_beats": 20556,
+  "accuracy": 0.6889959136018681,
+  "classification_report": {
+    "N - Normal": {
+      "precision": 0.9656141388745101,
+      "recall": 0.6973192352878351,
+      "f1-score": 0.8098235604204782,
+      "support": 18726.0
+    },
+    "S - Supraventricular ectopic": {
+      "precision": 0.0056112224448897794,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.011113316134153601,
+      "support": 49.0
+    },
+    "V - Ventricular ectopic": {
+      "precision": 0.7209926224010731,
+      "recall": 0.7733812949640287,
+      "f1-score": 0.746268656716418,
+      "support": 1390.0
+    },
+    "F - Fusion": {
+      "precision": 0.013986013986013986,
+      "recall": 0.0051813471502590676,
+      "f1-score": 0.007561436672967864,
+      "support": 386.0
+    },
+    "Q - Unknown / paced": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "accuracy": 0.6889959136018681,
+    "macro avg": {
+      "precision": 0.3412407995412974,
+      "recall": 0.40946208976613885,
+      "f1-score": 0.3149533939888035,
+      "support": 20556.0
+    },
+    "weighted avg": {
+      "precision": 0.9286798823214618,
+      "recall": 0.6889959136018681,
+      "f1-score": 0.7883602204862831,
+      "support": 20556.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      13058,
+      4951,
+      306,
+      2,
+      409
+    ],
+    [
+      20,
+      28,
+      1,
+      0,
+      0
+    ],
+    [
+      168,
+      8,
+      1075,
+      139,
+      0
+    ],
+    [
+      277,
+      3,
+      104,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0
+    ]
+  ],
+  "note": "Educational prototype. Training images are rendered beat crops, not scanned full clinical ECG reports. Not for diagnosis."
+}

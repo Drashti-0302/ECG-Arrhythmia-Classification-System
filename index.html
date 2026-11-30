@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECG Anomaly Detection Dashboard</title>
+  <meta name="description" content="A lightweight dashboard for quick ECG inspection with anomaly highlighting.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Global Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">ECG Anomaly Detection Dashboard</div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="results.html" class="nav-link" id="nav-results" style="display:none;">Results</a>
+        <a href="about.html" class="nav-link">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="container mt-4 mb-4">
+    <div class="grid grid-cols-2 gap-4 items-center" style="min-height: 400px;">
+      
+      <div class="hero-text">
+        <h1 class="page-title">ECG Anomaly Detection Dashboard</h1>
+        <p class="section-heading" style="color: var(--text-secondary); font-size: 20px;">
+          Upload ECG data, visualize the signal, and detect unusual patterns instantly.
+        </p>
+        <p class="body-text mb-4">
+          A hybrid Deep Learning dashboard with a 1D CNN for numerical ECG signals and a separate 2D CNN for single-heartbeat ECG image crops, trained using expert-annotated MIT-BIH data.
+        </p>
+        <div class="flex gap-2">
+          <a href="dashboard.html" class="btn btn-primary">Start Analysis</a>
+          <a href="#features" class="btn btn-secondary">View Demo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card elevated" style="position: relative; overflow: hidden; padding: 0;">
+          <div style="padding: 16px 24px; border-bottom: 1px solid var(--border-color);">
+            <div class="card-title" style="margin: 0; font-size: 14px;">Preview</div>
+          </div>
+          <div style="padding: 24px; display: flex; align-items: center; justify-content: center; height: 200px;">
+            <!-- CSS-based simple line mockup for visual appeal -->
+            <svg width="100%" height="100" viewBox="0 0 400 100" preserveAspectRatio="none">
+              <path d="M 0 50 L 50 50 L 60 20 L 70 80 L 80 50 L 150 50 L 160 30 L 170 70 L 180 50 L 250 50 L 260 10 L 270 90 L 280 50 L 350 50 L 360 40 L 370 60 L 380 50 L 400 50" 
+                    fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round" />
+              <!-- Fake anomaly marker -->
+              <circle cx="260" cy="10" r="5" fill="#FF5A5F" />
+              <circle cx="270" cy="90" r="5" fill="#FF5A5F" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="mt-4 mb-4" style="padding-top: 40px;">
+      <h2 class="section-heading text-center mb-4">Core Features</h2>
+      <div class="grid grid-cols-3 gap-3">
+        
+        <div class="card">
+          <h3 class="card-title text-blue">1. Upload ECG CSV</h3>
+          <p class="body-text">Upload a CSV file containing ECG values. The tool supports standard single or two-column data formats.</p>
+        </div>
+        
+        <div class="card">
+          <h3 class="card-title text-green">2. Visualize Signal</h3>
+          <p class="body-text">View the waveform clearly on a smooth, interactive graph to inspect peaks and valleys.</p>
+        </div>
+        
+        <div class="card">
+          <h3 class="card-title text-red">3. Detect Anomalies</h3>
+          <p class="body-text">Analyze overlapping ECG windows with a trained 1D CNN and highlight windows whose predicted abnormality probability exceeds the selected threshold.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
